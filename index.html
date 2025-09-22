@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCheck - Digital Health Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="container">
+                <div class="header__content">
+                    <h1 class="header__title">
+                        <span class="header__icon">🏥</span>
+                        MediCheck
+                    </h1>
+                    <nav class="nav">
+                        <button class="nav__item btn btn--outline" data-section="dashboard">
+                            📊 Dashboard
+                        </button>
+                        <button class="nav__item btn btn--outline" data-section="photo-analyzer">
+                            📷 Photo Analyzer
+                        </button>
+                        <button class="nav__item btn btn--outline" data-section="symptom-checker">
+                            🩺 Symptom Checker
+                        </button>
+                        <button class="nav__item btn btn--outline" data-section="health-screening">
+                            📋 Health Screening
+                        </button>
+                        <button class="nav__item btn btn--outline" data-section="results-history">
+                            📊 Results History
+                        </button>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="container">
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="section section--active">
+                    <div class="dashboard">
+                        <div class="dashboard__header">
+                            <h2>Welcome to MediCheck</h2>
+                            <p class="dashboard__subtitle">Your comprehensive digital health assistant</p>
+                        </div>
+                        
+                        <div class="dashboard__cards">
+                            <div class="card dashboard__card" data-section="photo-analyzer">
+                                <div class="card__body">
+                                    <div class="dashboard__card-icon">📷</div>
+                                    <h3>Photo Analyzer</h3>
+                                    <p>Analyze images for potential skin conditions and visual symptoms</p>
+                                    <button class="btn btn--primary btn--sm">Start Analysis</button>
+                                </div>
+                            </div>
+                            
+                            <div class="card dashboard__card" data-section="symptom-checker">
+                                <div class="card__body">
+                                    <div class="dashboard__card-icon">🩺</div>
+                                    <h3>Symptom Checker</h3>
+                                    <p>Interactive body map and comprehensive symptom assessment</p>
+                                    <button class="btn btn--primary btn--sm">Check Symptoms</button>
+                                </div>
+                            </div>
+                            
+                            <div class="card dashboard__card" data-section="health-screening">
+                                <div class="card__body">
+                                    <div class="dashboard__card-icon">📋</div>
+                                    <h3>Health Screening</h3>
+                                    <p>Preventive health assessments and risk factor analysis</p>
+                                    <button class="btn btn--primary btn--sm">Start Screening</button>
+                                </div>
+                            </div>
+                            
+                            <div class="card dashboard__card" data-section="results-history">
+                                <div class="card__body">
+                                    <div class="dashboard__card-icon">📊</div>
+                                    <h3>Results History</h3>
+                                    <p>View and manage your previous health assessments</p>
+                                    <button class="btn btn--primary btn--sm">View History</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="disclaimer">
+                            <div class="card">
+                                <div class="card__body">
+                                    <h4>⚠️ Important Medical Disclaimer</h4>
+                                    <p>This application is for educational purposes only and should not replace professional medical advice, diagnosis, or treatment. Always consult with qualified healthcare providers for medical concerns.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Photo Analyzer Section -->
+                <section id="photo-analyzer" class="section">
+                    <div class="section__header">
+                        <h2>Photo Analyzer</h2>
+                        <p>Upload or capture an image to analyze potential skin conditions</p>
+                    </div>
+                    
+                    <div class="photo-analyzer">
+                        <div class="photo-analyzer__controls">
+                            <button class="btn btn--primary" id="camera-btn">
+                                📷 Capture Photo
+                            </button>
+                            <input type="file" id="file-input" accept="image/*" class="hidden">
+                            <button class="btn btn--secondary" id="upload-btn">
+                                📁 Upload Image
+                            </button>
+                        </div>
+                        
+                        <div class="photo-analyzer__preview" id="image-preview">
+                            <video id="camera-stream" class="hidden"></video>
+                            <canvas id="capture-canvas" class="hidden"></canvas>
+                            <div class="photo-analyzer__placeholder">
+                                <span>📸</span>
+                                <p>No image selected. Capture or upload an image to begin analysis.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="photo-analyzer__results hidden" id="analysis-results">
+                            <div class="card">
+                                <div class="card__header">
+                                    <h3>Analysis Results</h3>
+                                </div>
+                                <div class="card__body" id="results-content">
+                                    <!-- Results will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Symptom Checker Section -->
+                <section id="symptom-checker" class="section">
+                    <div class="section__header">
+                        <h2>Symptom Checker</h2>
+                        <p>Select affected body areas and describe your symptoms</p>
+                    </div>
+                    
+                    <div class="symptom-checker">
+                        <div class="symptom-checker__body-map">
+                            <div class="body-map">
+                                <div class="body-map__figure">
+                                    <div class="body-part" data-part="head">👤</div>
+                                    <div class="body-part" data-part="chest">🫁</div>
+                                    <div class="body-part" data-part="abdomen">🫃</div>
+                                    <div class="body-part" data-part="arms">💪</div>
+                                    <div class="body-part" data-part="legs">🦵</div>
+                                    <div class="body-part" data-part="skin">🤚</div>
+                                </div>
+                                <p class="body-map__instruction">Click on body areas to select symptoms</p>
+                            </div>
+                        </div>
+                        
+                        <div class="symptom-checker__form">
+                            <div class="form-group">
+                                <label class="form-label">Selected Body Area:</label>
+                                <div id="selected-area" class="selected-area">None selected</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Select Symptoms:</label>
+                                <div id="symptom-options" class="symptom-options">
+                                    <!-- Symptoms will be populated by JavaScript -->
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Duration:</label>
+                                <select class="form-control" id="symptom-duration">
+                                    <option value="">Select duration</option>
+                                    <option value="hours">Less than 24 hours</option>
+                                    <option value="days">1-7 days</option>
+                                    <option value="weeks">1-4 weeks</option>
+                                    <option value="months">More than a month</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Severity (1-10):</label>
+                                <input type="range" class="form-control" id="symptom-severity" min="1" max="10" value="5">
+                                <div class="severity-display">
+                                    <span>Mild</span>
+                                    <span id="severity-value">5</span>
+                                    <span>Severe</span>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn--primary btn--full-width" id="analyze-symptoms">
+                                Analyze Symptoms
+                            </button>
+                        </div>
+                        
+                        <div class="symptom-results hidden" id="symptom-results">
+                            <div class="card">
+                                <div class="card__header">
+                                    <h3>Assessment Results</h3>
+                                </div>
+                                <div class="card__body" id="symptom-results-content">
+                                    <!-- Results will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Health Screening Section -->
+                <section id="health-screening" class="section">
+                    <div class="section__header">
+                        <h2>Health Screening</h2>
+                        <p>Complete a comprehensive health assessment</p>
+                    </div>
+                    
+                    <div class="health-screening">
+                        <form class="health-screening__form" id="screening-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Age:</label>
+                                    <input type="number" class="form-control" id="age" min="1" max="120" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Gender:</label>
+                                    <select class="form-control" id="gender" required>
+                                        <option value="">Select gender</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Height (cm):</label>
+                                    <input type="number" class="form-control" id="height" min="100" max="250" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Weight (kg):</label>
+                                    <input type="number" class="form-control" id="weight" min="30" max="300" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Blood Pressure (if known):</label>
+                                <div class="blood-pressure-inputs">
+                                    <input type="number" class="form-control" id="systolic" placeholder="Systolic" min="70" max="200">
+                                    <span>/</span>
+                                    <input type="number" class="form-control" id="diastolic" placeholder="Diastolic" min="40" max="120">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Risk Factors:</label>
+                                <div class="risk-factors" id="risk-factors">
+                                    <!-- Risk factors will be populated by JavaScript -->
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Family Medical History:</label>
+                                <textarea class="form-control" id="family-history" rows="3" placeholder="Describe any relevant family medical history..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn--primary btn--full-width">
+                                Complete Health Assessment
+                            </button>
+                        </form>
+                        
+                        <div class="screening-results hidden" id="screening-results">
+                            <div class="card">
+                                <div class="card__header">
+                                    <h3>Health Assessment Results</h3>
+                                </div>
+                                <div class="card__body" id="screening-results-content">
+                                    <!-- Results will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Results History Section -->
+                <section id="results-history" class="section">
+                    <div class="section__header">
+                        <h2>Results History</h2>
+                        <p>View and manage your previous health assessments</p>
+                    </div>
+                    
+                    <div class="results-history">
+                        <div class="results-history__controls">
+                            <button class="btn btn--secondary" id="clear-history">
+                                🗑️ Clear All History
+                            </button>
+                            <button class="btn btn--outline" id="export-history">
+                                📄 Export Results
+                            </button>
+                        </div>
+                        
+                        <div class="results-history__list" id="history-list">
+                            <div class="empty-state">
+                                <span>📊</span>
+                                <p>No assessment history found. Complete an assessment to see results here.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2024 MediCheck - Educational Health Assessment Tool</p>
+                <p><strong>Disclaimer:</strong> This tool is for educational purposes only and does not provide medical advice.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCheck - Digital Health Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="container">
+                <div class="header__content">
+                    <h1 class="header__title">
+                        <span class="header__icon">🏥</span>
+                        MediCheck
+                    </h1>
+                    <nav class="nav">
+                        <button class="nav__item btn btn--outline" data-section="dashboard">
+                            📊 Dashboard
+                        </button>
+                        <button class="nav__item btn btn--outline" data-section="photo-analyzer">
+                            📷 Photo Analyzer
+                        </button>
+                        <button class="nav__item btn btn--outline" data-section="symptom-checker">
+                            🩺 Symptom Checker
+                        </button>
+                        <button class="nav__item btn btn--outline" data-section="health-screening">
+                            📋 Health Screening
+                        </button>
+                        <button class="nav__item btn btn--outline" data-section="results-history">
+                            📊 Results History
+                        </button>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="container">
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="section section--active">
+                    <div class="dashboard">
+                        <div class="dashboard__header">
+                            <h2>Welcome to MediCheck</h2>
+                            <p class="dashboard__subtitle">Your comprehensive digital health assistant</p>
+                        </div>
+                        
+                        <div class="dashboard__cards">
+                            <div class="card dashboard__card" data-section="photo-analyzer">
+                                <div class="card__body">
+                                    <div class="dashboard__card-icon">📷</div>
+                                    <h3>Photo Analyzer</h3>
+                                    <p>Analyze images for potential skin conditions and visual symptoms</p>
+                                    <button class="btn btn--primary btn--sm">Start Analysis</button>
+                                </div>
+                            </div>
+                            
+                            <div class="card dashboard__card" data-section="symptom-checker">
+                                <div class="card__body">
+                                    <div class="dashboard__card-icon">🩺</div>
+                                    <h3>Symptom Checker</h3>
+                                    <p>Interactive body map and comprehensive symptom assessment</p>
+                                    <button class="btn btn--primary btn--sm">Check Symptoms</button>
+                                </div>
+                            </div>
+                            
+                            <div class="card dashboard__card" data-section="health-screening">
+                                <div class="card__body">
+                                    <div class="dashboard__card-icon">📋</div>
+                                    <h3>Health Screening</h3>
+                                    <p>Preventive health assessments and risk factor analysis</p>
+                                    <button class="btn btn--primary btn--sm">Start Screening</button>
+                                </div>
+                            </div>
+                            
+                            <div class="card dashboard__card" data-section="results-history">
+                                <div class="card__body">
+                                    <div class="dashboard__card-icon">📊</div>
+                                    <h3>Results History</h3>
+                                    <p>View and manage your previous health assessments</p>
+                                    <button class="btn btn--primary btn--sm">View History</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="disclaimer">
+                            <div class="card">
+                                <div class="card__body">
+                                    <h4>⚠️ Important Medical Disclaimer</h4>
+                                    <p>This application is for educational purposes only and should not replace professional medical advice, diagnosis, or treatment. Always consult with qualified healthcare providers for medical concerns.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Photo Analyzer Section -->
+                <section id="photo-analyzer" class="section">
+                    <div class="section__header">
+                        <h2>Photo Analyzer</h2>
+                        <p>Upload or capture an image to analyze potential skin conditions</p>
+                    </div>
+                    
+                    <div class="photo-analyzer">
+                        <div class="photo-analyzer__controls">
+                            <button class="btn btn--primary" id="camera-btn">
+                                📷 Capture Photo
+                            </button>
+                            <input type="file" id="file-input" accept="image/*" class="hidden">
+                            <button class="btn btn--secondary" id="upload-btn">
+                                📁 Upload Image
+                            </button>
+                        </div>
+                        
+                        <div class="photo-analyzer__preview" id="image-preview">
+                            <video id="camera-stream" class="hidden"></video>
+                            <canvas id="capture-canvas" class="hidden"></canvas>
+                            <div class="photo-analyzer__placeholder">
+                                <span>📸</span>
+                                <p>No image selected. Capture or upload an image to begin analysis.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="photo-analyzer__results hidden" id="analysis-results">
+                            <div class="card">
+                                <div class="card__header">
+                                    <h3>Analysis Results</h3>
+                                </div>
+                                <div class="card__body" id="results-content">
+                                    <!-- Results will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Symptom Checker Section -->
+                <section id="symptom-checker" class="section">
+                    <div class="section__header">
+                        <h2>Symptom Checker</h2>
+                        <p>Select affected body areas and describe your symptoms</p>
+                    </div>
+                    
+                    <div class="symptom-checker">
+                        <div class="symptom-checker__body-map">
+                            <div class="body-map">
+                                <div class="body-map__figure">
+                                    <div class="body-part" data-part="head">👤</div>
+                                    <div class="body-part" data-part="chest">🫁</div>
+                                    <div class="body-part" data-part="abdomen">🫃</div>
+                                    <div class="body-part" data-part="arms">💪</div>
+                                    <div class="body-part" data-part="legs">🦵</div>
+                                    <div class="body-part" data-part="skin">🤚</div>
+                                </div>
+                                <p class="body-map__instruction">Click on body areas to select symptoms</p>
+                            </div>
+                        </div>
+                        
+                        <div class="symptom-checker__form">
+                            <div class="form-group">
+                                <label class="form-label">Selected Body Area:</label>
+                                <div id="selected-area" class="selected-area">None selected</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Select Symptoms:</label>
+                                <div id="symptom-options" class="symptom-options">
+                                    <!-- Symptoms will be populated by JavaScript -->
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Duration:</label>
+                                <select class="form-control" id="symptom-duration">
+                                    <option value="">Select duration</option>
+                                    <option value="hours">Less than 24 hours</option>
+                                    <option value="days">1-7 days</option>
+                                    <option value="weeks">1-4 weeks</option>
+                                    <option value="months">More than a month</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Severity (1-10):</label>
+                                <input type="range" class="form-control" id="symptom-severity" min="1" max="10" value="5">
+                                <div class="severity-display">
+                                    <span>Mild</span>
+                                    <span id="severity-value">5</span>
+                                    <span>Severe</span>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn--primary btn--full-width" id="analyze-symptoms">
+                                Analyze Symptoms
+                            </button>
+                        </div>
+                        
+                        <div class="symptom-results hidden" id="symptom-results">
+                            <div class="card">
+                                <div class="card__header">
+                                    <h3>Assessment Results</h3>
+                                </div>
+                                <div class="card__body" id="symptom-results-content">
+                                    <!-- Results will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Health Screening Section -->
+                <section id="health-screening" class="section">
+                    <div class="section__header">
+                        <h2>Health Screening</h2>
+                        <p>Complete a comprehensive health assessment</p>
+                    </div>
+                    
+                    <div class="health-screening">
+                        <form class="health-screening__form" id="screening-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Age:</label>
+                                    <input type="number" class="form-control" id="age" min="1" max="120" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Gender:</label>
+                                    <select class="form-control" id="gender" required>
+                                        <option value="">Select gender</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Height (cm):</label>
+                                    <input type="number" class="form-control" id="height" min="100" max="250" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Weight (kg):</label>
+                                    <input type="number" class="form-control" id="weight" min="30" max="300" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Blood Pressure (if known):</label>
+                                <div class="blood-pressure-inputs">
+                                    <input type="number" class="form-control" id="systolic" placeholder="Systolic" min="70" max="200">
+                                    <span>/</span>
+                                    <input type="number" class="form-control" id="diastolic" placeholder="Diastolic" min="40" max="120">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Risk Factors:</label>
+                                <div class="risk-factors" id="risk-factors">
+                                    <!-- Risk factors will be populated by JavaScript -->
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Family Medical History:</label>
+                                <textarea class="form-control" id="family-history" rows="3" placeholder="Describe any relevant family medical history..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn--primary btn--full-width">
+                                Complete Health Assessment
+                            </button>
+                        </form>
+                        
+                        <div class="screening-results hidden" id="screening-results">
+                            <div class="card">
+                                <div class="card__header">
+                                    <h3>Health Assessment Results</h3>
+                                </div>
+                                <div class="card__body" id="screening-results-content">
+                                    <!-- Results will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Results History Section -->
+                <section id="results-history" class="section">
+                    <div class="section__header">
+                        <h2>Results History</h2>
+                        <p>View and manage your previous health assessments</p>
+                    </div>
+                    
+                    <div class="results-history">
+                        <div class="results-history__controls">
+                            <button class="btn btn--secondary" id="clear-history">
+                                🗑️ Clear All History
+                            </button>
+                            <button class="btn btn--outline" id="export-history">
+                                📄 Export Results
+                            </button>
+                        </div>
+                        
+                        <div class="results-history__list" id="history-list">
+                            <div class="empty-state">
+                                <span>📊</span>
+                                <p>No assessment history found. Complete an assessment to see results here.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2024 MediCheck - Educational Health Assessment Tool</p>
+                <p><strong>Disclaimer:</strong> This tool is for educational purposes only and does not provide medical advice.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
